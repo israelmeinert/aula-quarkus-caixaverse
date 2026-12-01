@@ -1,0 +1,32 @@
+@baseUrl = http://localhost:8080
+
+### 1. Primeira rota
+GET {{baseUrl}}/hello
+
+### 2. Criar recompensa (rode primeiro; reutilize o ID retornado)
+# @name createReward
+POST {{baseUrl}}/rewards
+Content-Type: application/json
+
+{"name":"Caneca CaixaVerse","points":150}
+
+### 3. Consultar recompensa criada (VS Code REST Client)
+GET {{baseUrl}}/rewards/{{createReward.response.body.$.id}}
+
+### 4. Não encontrado
+GET {{baseUrl}}/rewards/-1
+
+### 5. Falha de validação
+POST {{baseUrl}}/rewards
+Content-Type: application/json
+
+{"name":"","points":0}
+
+### 6. Busca por nome
+GET {{baseUrl}}/rewards?name=Caneca
+
+### 7. Listar catálogo
+GET {{baseUrl}}/rewards
+
+### 8. OpenAPI
+GET {{baseUrl}}/q/openapi
